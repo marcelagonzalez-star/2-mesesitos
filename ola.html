@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un regalo especial 🏀</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            
+            /* --- CONFIGURACIÓN DEL FONDO --- */
+            /* Sustituye 'tu-fondo.jpg' por el nombre de tu foto o un enlace */
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('fotito.png'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Contenedor principal */
+        #interactive-ball {
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* La Pelota de Basquetbol */
+        .bounce-container {
+            width: 140px;
+            height: 140px;
+            animation: bounce 1.3s infinite ease-in-out;
+            transform-origin: bottom center;
+            z-index: 5;
+        }
+
+        .basketball-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scaleX(1.1) scaleY(0.9); }
+            50% { transform: translateY(-320px) scaleX(0.9) scaleY(1.1); }
+        }
+
+        /* Sombra dinámica en el suelo */
+        .shadow-ground {
+            position: absolute;
+            bottom: -10px;
+            width: 110px;
+            height: 15px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 50%;
+            filter: blur(6px);
+            animation: shadowSize 1.3s infinite ease-in-out;
+        }
+
+        @keyframes shadowSize {
+            0%, 100% { transform: scale(1.2); opacity: 0.7; }
+            50% { transform: scale(0.4); opacity: 0.1; }
+        }
+
+        /* La Carta Visual */
+        #letter-card {
+            display: none;
+            width: 310px;
+            max-height: 75vh;
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(5px); 
+            padding: 20px;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            position: absolute;
+            bottom: 170px;
+            text-align: center;
+            z-index: 100;
+            overflow-y: auto;
+            animation: openLetterAnim 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid white;
+        }
+
+        @keyframes openLetterAnim {
+            from { opacity: 0; transform: translateY(50px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .message-text {
+            color: #333;
+            font-size: 1.15rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            white-space: pre-wrap;
+        }
+
+        .personal-photo {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .close-btn {
+            margin-top: 15px;
+            background: #e65c00;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: sans-serif;
+        }
+
+       
+        .frozen .bounce-container, .frozen .shadow-ground {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="interactive-ball" onclick="toggleLetter()">
+        
+        <div id="letter-card">
+            <div class="message-text">
+Felices 2 meses, mi benjita
+Parece increíble que solo hayan pasado 60 días, porque siento que te conozco de toda la vida. Gracias por hacerme reírrr siempre, por tus abrazos que me reinician la vida y por elegirme cada día. Estos dos meses han sido los más lindos de mi año y no puedo esperar a ver todo lo que nos falta por vivir. Te amo muchísimo.
+            </div>
+            
+            <img class="personal-photo" src="fotito2.jpeg" alt="Foto Juntos">
+            
+            <br>
+            <button class="close-btn">Cerrar</button>
+        </div>
+
+        <div class="bounce-container">
+            <svg class="basketball-svg" viewBox="0 0 100 100">
+                <defs>
+                    <radialGradient id="grad" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#ff9f43"/>
+                        <stop offset="100%" stop-color="#e65c00"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="48" fill="url(#grad)" stroke="#2d1e12" stroke-width="1.5"/>
+                <path d="M50,2 A48,48 0 0,1 50,98" fill="none" stroke="#2d1e12" stroke-width="3"/>
+                <path d="M2,50 A48,48 0 0,1 98,50" fill="none" stroke="#2d1e12" stroke-width="3"/>
+                <path d="M15,15 Q50,50 15,85" fill="none" stroke="#2d1e12" stroke-width="3"/>
+                <path d="M85,15 Q50,50 85,85" fill="none" stroke="#2d1e12" stroke-width="3"/>
+                <text x="50" y="55" text-anchor="middle" fill="white" font-family="Arial Black" font-size="10">TE AMO</text>
+            </svg>
+        </div>
+        <div class="shadow-ground"></div>
+    </div>
+
+    <script>
+        const ball = document.getElementById('interactive-ball');
+        const letter = document.getElementById('letter-card');
+
+        function toggleLetter() {
+            if (letter.style.display === 'block') {
+                letter.style.display = 'none';
+                ball.classList.remove('frozen');
+            } else {
+                letter.style.display = 'block';
+                ball.classList.add('frozen');
+            }
+        }
+    </script>
+</body>
+</html>
